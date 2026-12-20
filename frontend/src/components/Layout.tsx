@@ -40,7 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               to="/"
               className={`rounded-lg px-3 py-1.5 font-medium transition ${
-                !isAdmin ? "bg-white/15 text-white" : "text-slate-200 hover:bg-white/10"
+                location.pathname === "/" ? "bg-white/15 text-white" : "text-slate-200 hover:bg-white/10"
               }`}
             >
               Report
