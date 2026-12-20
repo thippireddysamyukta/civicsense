@@ -68,8 +68,12 @@ def main() -> None:
 
     counts = {"train": 0, "val": 0, "test": 0}
     for xml_path in sorted(args.source.rglob("*.xml")):
-        # Match image by stem in sibling images/ folder
+        # Support both RDD2022's annotations/xmls/*.xml + images/* and flat xmls/ + images/
         img_candidates = list((xml_path.parent.parent / "images").glob(f"{xml_path.stem}.*"))
+        if not img_candidates:
+            img_candidates = list(
+                (xml_path.parent.parent.parent / "images").glob(f"{xml_path.stem}.*")
+            )
         if not img_candidates:
             continue
         img_path = img_candidates[0]
